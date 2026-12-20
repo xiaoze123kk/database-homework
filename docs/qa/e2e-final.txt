@@ -1,0 +1,20 @@
+﻿✓ employee login
+✓ accept invitation from dashboard
+✓ check-in with wrong code rejected, correct code accepted
+✓ create meeting #12 with department invite (4 people)
+✓ invitee accepts invitation
+✓ reschedule resets every invitation to pending
+✓ invitee notified and re-confirms
+✓ cancel keeps participants and shows cancelled state
+✓ cancellation notification delivered
+✓ organizer edits minutes; participant can view but cannot edit or see code
+✓ admin creates and disables employee through UI
+✓ admin adds department through UI
+✓ admin adds and disables room through UI
+✓ statistics period switch works
+✓ logout and protected-route redirect
+✓ mobile responsive layout without horizontal overflow
+console/page errors: [
+  "[zhangwei] console: Failed to load resource: the server responded with a status of 400 (Bad Request)"
+]
+ALL UI E2E ASSERTIONS PASSED

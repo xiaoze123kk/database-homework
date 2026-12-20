@@ -1,0 +1,11 @@
+node_modules/
+frontend/node_modules/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+._work/
+backups/
+database/*.db-wal
+database/*.db-shm
+*.log

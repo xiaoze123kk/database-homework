@@ -1,0 +1,2 @@
+# 后端运行时仅依赖 Python 标准库（Python 3.10+，开发与验证环境为 Python 3.12）。
+# 无需 pip install 任何第三方包。
