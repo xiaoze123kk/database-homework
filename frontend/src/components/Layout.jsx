@@ -4,6 +4,7 @@ import {
   BarChart3,
   Bell,
   CalendarDays,
+  ChevronDown,
   DoorOpen,
   LayoutDashboard,
   LogOut,
@@ -57,6 +58,7 @@ export default function Layout() {
   const location = useLocation();
   const navigate = useNavigate();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [managementOpen, setManagementOpen] = useState(false);
   const [unread, setUnread] = useState(0);
   const [now, setNow] = useState(() => new Date());
   const isAdmin = user?.role === 'admin';
@@ -93,6 +95,7 @@ export default function Layout() {
 
   useEffect(() => {
     setMobileOpen(false);
+    setManagementOpen(false);
     document.title = `${title} · 会序`;
   }, [location.pathname, title]);
 
@@ -104,6 +107,22 @@ export default function Layout() {
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [mobileOpen]);
+
+  useEffect(() => {
+    if (!managementOpen) return undefined;
+    const onPointerDown = (event) => {
+      if (!event.target.closest('.management-menu')) setManagementOpen(false);
+    };
+    const onKeyDown = (event) => {
+      if (event.key === 'Escape') setManagementOpen(false);
+    };
+    document.addEventListener('pointerdown', onPointerDown);
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', onPointerDown);
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [managementOpen]);
 
   async function handleLogout() {
     await logout();
@@ -124,7 +143,7 @@ export default function Layout() {
           </Link>
 
           <nav className="topnav" aria-label="主导航">
-            {flatNav.map((item) => {
+            {flatNav.filter((item) => !item.adminOnly).map((item) => {
               const Icon = item.icon;
               return (
                 <NavLink
@@ -141,6 +160,31 @@ export default function Layout() {
                 </NavLink>
               );
             })}
+            {isAdmin && (
+              <div className="management-menu">
+                <button
+                  type="button"
+                  className={`nav-link management-trigger ${location.pathname.startsWith('/statistics') || location.pathname.startsWith('/organization') ? 'nav-link-active' : ''}`}
+                  aria-expanded={managementOpen}
+                  aria-haspopup="menu"
+                  onClick={() => setManagementOpen((value) => !value)}
+                >
+                  <UsersRound size={16} strokeWidth={1.8} />
+                  <span>管理</span>
+                  <ChevronDown size={14} className="management-chevron" />
+                </button>
+                {managementOpen && (
+                  <div className="management-popover" role="menu">
+                    <NavLink to="/statistics" role="menuitem" className="management-item" onClick={() => setManagementOpen(false)}>
+                      <BarChart3 size={16} /> <span>统计分析</span>
+                    </NavLink>
+                    <NavLink to="/organization" role="menuitem" className="management-item" onClick={() => setManagementOpen(false)}>
+                      <UsersRound size={16} /> <span>组织与员工</span>
+                    </NavLink>
+                  </div>
+                )}
+              </div>
+            )}
           </nav>
 
           <div className="topbar-right">
